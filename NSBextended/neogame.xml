@@ -2,16 +2,22 @@
 <pma_xml_export version="1.0">
   <database name="neogame">
 
+		<!-- Table barterhexes -->
+
+    <!-- Table barterhexes -->
+
     <!-- Table conditions -->
-    <!-- Tier 1
-        Bad Mutha          : 1 Active, 2 Complete, 7 reward, 8 failed, 9 available
+    <!-- Tier Tracker (3)
+        Bad Mutha         : 1 Active, 2 Complete, 7 reward, 8 failed, 9 available
         Melonhead         : 10 Active, 11 Complete, 7 reward, 13 failed, 14 available
-                          : 12 400$
-        Tier 2-->
+        Nothing           : 12 400$
+  
+        Tier Hunter (2)
+        Tier Slayer (3)-->
     <table name="conditions">
       <column name="id">1</column>
       <column name="strName">Bad Mutha Contract (Active)</column>
-      <column name="strDesc">has accepted a contract to eliminate three Bad Muthas.</column>
+      <column name="strDesc">has accepted a contract to eliminate 3 Bad Muthas.</column>
 			<column name="aFieldNames"></column>
 			<column name="aModifiers">0</column>
 			<column name="aEffects"></column>
@@ -470,11 +476,11 @@
       <column name="id">4</column>
       <column name="nGroupID">30</column>
       <column name="nSubgroupID">1</column>
-      <column name="strName">Tier 1 Contract Badge</column>
-      <column name="strDesc">Tier 1 Badge</column>
+      <column name="strName">Tracker Badge</column>
+      <column name="strDesc">Rank badge of a Tracker. Grants access to basic bounty contracts.</column>
       <column name="strDescAlt"></column>
       <column name="nCondID">0:1</column>
-      <column name="vImageList">LencanaTier1.png</column>
+      <column name="vImageList">LencanaTracker.png</column>
       <column name="vSpriteList"></column>
       <column name="vImageUsage">0,0,0,0,0,0</column>
       <column name="fWeight">0.03</column>
@@ -558,7 +564,7 @@
       <column name="vSpriteList"></column>
       <column name="vImageUsage">0,0,0,0,0,0</column>
       <column name="fWeight">0.05</column>
-      <column name="fMonetaryValue">50</column>
+      <column name="fMonetaryValue">1</column>
       <column name="fMonetaryValueAlt">0</column>
       <column name="fDurability">1</column>
       <column name="fDegradePerHour">0.00595238</column> <!-- 0.00595238-->
@@ -598,7 +604,7 @@
       <column name="vSpriteList"></column>
       <column name="vImageUsage">0,0,0,0,0,0</column>
       <column name="fWeight">0.05</column>
-      <column name="fMonetaryValue">50</column>
+      <column name="fMonetaryValue">1</column>
       <column name="fMonetaryValueAlt">0</column>
       <column name="fDurability">1</column>
       <column name="fDegradePerHour">0.00595238</column> <!-- 0.00595238-->
@@ -641,7 +647,7 @@
       <column name="fMonetaryValue">0</column>
       <column name="fMonetaryValueAlt">0</column>
       <column name="fDurability">1</column>
-      <column name="fDegradePerHour">0</column>
+      <column name="fDegradePerHour">0</column> 
       <column name="fEquipDegradePerHour">0</column>
       <column name="fDegradePerUse">0</column>
       <column name="vDegradeTreasureIDs">0:3,0:3</column>
@@ -672,7 +678,7 @@
     <table name="treasuretable">
       <column name="id">1</column>
       <column name="strName">Bounty Contract Dialog Options</column>
-      <column name="aTreasures">NSB:90.1x1x1,NSB:90.2x1x1,90.3x1x1,90.4x1x1,NSE:90.96x1x1,30.4x1x1</column>
+      <column name="aTreasures">NSB:90.1x1x1,NSB:90.2x1x1,90.3x1x1,90.4x1x1,NSE:90.96x1x1,30.4x1x1,0:90.10x1x1,0:90.68x1x1,0:90.12x1x1</column>
       <column name="bNested">0</column>
       <column name="bSuppress">0</column>
       <column name="bIdentify">0</column>
@@ -680,7 +686,7 @@
 
     <table name="treasuretable">
 			<column name="id">2</column>
-      <column name="strName">Bounty Contract Badge</column>
+      <column name="strName">Badge Tier Tracker</column>
 			<column name="aTreasures">30.1x1x1</column>
 			<column name="bNested">0</column>
 			<column name="bSuppress">0</column>
@@ -721,6 +727,15 @@
 			<column name="bNested">0</column>
 			<column name="bSuppress">0</column>
 			<column name="bIdentify">0</column>
+		</table>
+
+    <table name="treasuretable">
+			<column name="id">11</column>
+      <column name="strName">Loot Trade Tracker</column><!-- 21.2 spiked bat,29.1 SlingShot,31.2 hardened spear,31.0 sharpened spear,22.0 rough splint,21.9 scrap metal knive,21.13 sheild-->
+			<column name="aTreasures">NSEb:21.2x1x1,NSEb:29.1x1x1,0:31.0x1x1,0:31.2x1x1,0:22.0x1x1,NSEb:21.9x1x4,NSEb:21.13x1x1</column>
+			<column name="bNested">0</column>
+			<column name="bSuppress">0</column>
+			<column name="bIdentify">1</column>
 		</table>
 
     <!-- !@treasuretable -->
@@ -771,7 +786,7 @@
       <column name="aConditions">4,9,14</column>
       <column name="aPreConditions"></column>
       <column name="fPrice">0</column>
-      <column name="aResponses">0:90.10x1=NSE:243x1x0x0x0</column>
+      <column name="aResponses">=0:1x1x0x0x0</column>
       <column name="aMinimapHexes"></column>
       <column name="bRemoveCreatures">0</column>
       <column name="bRemoveUsed">0</column>
@@ -803,7 +818,7 @@
       <column name="aConditions">3</column>
       <column name="aPreConditions"></column>
       <column name="fPrice">0</column>
-      <column name="aResponses">0:90.10x1=NSE:243x1x0x0x0</column>
+      <column name="aResponses">=0:1x1x0x0x0</column>
       <column name="aMinimapHexes"></column>
       <column name="bRemoveCreatures">0</column>
       <column name="bRemoveUsed">0</column>
@@ -822,23 +837,23 @@
 
     <table name="encounters">
       <column name="id">4</column>
-      <column name="strName">Enter the Bar</column>
-      <column name="strDesc">"Hey, you're back. What would you like to do?"</column>
+      <column name="strName">Back to the center</column>
+      <column name="strDesc">"What would you like to do?"</column>
 
       <column name="strImg">TempatBerburu.png</column> 
       <column name="nTreasureID">0:3</column>
       <column name="nRemoveTreasureID">0:3</column>
       <column name="aConditions">0:1</column>
-      <column name="aPreConditions">-3,4</column>
+      <column name="aPreConditions"></column>
       <column name="fPrice">0</column>
-      <column name="aResponses">90.4x1=NSB:5x1x0x0x0,90.4x1=NSB:11x1x0x0x0,30.3x3=NSB:13x1x0x0x0,30.2x3=NSB:10x1x0x0x0,=NSB:4x1x0x0x0</column>
+      <column name="aResponses">90.4x1=NSB:5x1x0x0x0,90.4x1=NSB:11x1x0x0x0,30.3x3=NSB:13x1x0x0x0,30.2x3=NSB:10x1x0x0x0,0:90.10x1=NSB:14x1x0x0x0,0:90.12x1=NSB:16x1x0x0x0,=NSB:4x1x0x0x0</column>
       <column name="aMinimapHexes"></column>
       <column name="bRemoveCreatures">0</column>
       <column name="bRemoveUsed">0</column>
       <column name="nItemsID">NSB:1</column>
       <column name="nCreatureID">0</column>
       <column name="ptCreatureHex">0,0</column>
-      <column name="ptTeleport">0,0</column>
+      <column name="ptTeleport">57,191</column>
       <column name="ptEditor">0,0</column>
       <column name="nType">0</column>
       <column name="fLootChance">0</column>
@@ -850,7 +865,7 @@
 
     <table name="encounters">
       <column name="id">5</column>
-      <column name="strName">Available Contracts</column>
+      <column name="strName">To Available Contracts</column>
       <column name="strDesc">You see several contract listings scattered across the table.
 
 "Choose a contract that interests you. Higher rewards come with greater risks and tougher challenges"
@@ -862,8 +877,8 @@
       <column name="nRemoveTreasureID">0:3</column>
       <column name="aConditions">0:1</column>
       <column name="aPreConditions">-1,-10</column>
-      <column name="fPrice">0</column>
-      <column name="aResponses">NSE:90.96x1=NSB:6x1x0x0x0,30.4x1=NSB:12x1x0x0x0,=NSB:5x1x0x0x0</column>
+      <column name="fPrice">0</column> 
+      <column name="aResponses">NSE:90.96x1=NSB:6x1x0x0x0,30.4x1=NSB:12x1x0x0x0,0:90.10x1=NSB:4x1x0x0x0</column>
       <column name="aMinimapHexes"></column>
       <column name="bRemoveCreatures">0</column>
       <column name="bRemoveUsed">0</column>
@@ -895,7 +910,7 @@
       <column name="aConditions">1,-9</column>
       <column name="aPreConditions">9</column>
       <column name="fPrice">0</column>
-      <column name="aResponses">0:90.10x1=NSE:243x1x0x0x0</column>
+      <column name="aResponses">=NSB:4x1x0x0x0</column>
       <column name="aMinimapHexes"></column>
       <column name="bRemoveCreatures">0</column>
       <column name="bRemoveUsed">0</column>
@@ -944,7 +959,7 @@
 
     <table name="encounters">
       <column name="id">11</column>
-      <column name="strName">Available Contracts</column>
+      <column name="strName">To Available Contracts</column>
       <column name="strDesc">The officer looks at you while reading the quest book.
 
 "Finish your current quest before taking on a new one. You can only have one active quest at a time."</column>
@@ -987,7 +1002,7 @@
       <column name="aConditions">10,-14</column>
       <column name="aPreConditions">14</column>
       <column name="fPrice">0</column>
-      <column name="aResponses">0:90.10x1=NSE:243x1x0x0x0</column>
+      <column name="aResponses">=NSB:4x1x0x0x0</column>
       <column name="aMinimapHexes"></column>
       <column name="bRemoveCreatures">0</column>
       <column name="bRemoveUsed">0</column>
@@ -1013,7 +1028,7 @@
 
       <column name="strImg">TempatBerburu.png</column> 
       <column name="nTreasureID">0:3</column>
-      <column name="nRemoveTreasureID">NSB:6</column>
+      <column name="nRemoveTreasureID">NSB:5</column>
       <column name="aConditions">11,-10,7</column>
       <column name="aPreConditions">10</column>
       <column name="fPrice">0</column>
@@ -1033,6 +1048,130 @@
       <column name="vAccidents">0</column>
       <column name="vLoot">0</column>
     </table>
+
+    <table name="encounters">
+			<column name="id">14</column>
+			<column name="strName">Leave the Room.</column>
+			<column name="strDesc">You decide to leave the room.</column>
+			<column name="strImg">TempatBerburu.png</column>
+			<column name="nTreasureID">0:3</column>
+			<column name="nRemoveTreasureID">0:3</column>
+			<column name="aConditions">0:1</column>
+			<column name="aPreConditions"></column>
+			<column name="fPrice">0</column>
+			<column name="aResponses">=0:1x1x0x0x0</column>
+			<column name="aMinimapHexes"></column>
+			<column name="bRemoveCreatures">0</column>
+			<column name="bRemoveUsed">0</column>
+			<column name="nItemsID">0:3</column>
+			<column name="nCreatureID">0</column>
+			<column name="ptCreatureHex">0,0</column>
+			<column name="ptTeleport">57,191</column>
+			<column name="ptEditor">8620,-21037</column>
+			<column name="nType">0</column>
+			<column name="fLootChance">0</column>
+			<column name="fAccidentChance">0</column>
+			<column name="fCreatureChance">0</column>
+			<column name="vAccidents">0</column>
+			<column name="vLoot">0</column>
+		</table>
+
+    <table name="encounters">
+      <column name="id">15</column>
+      <column name="strName">Enter the room quest</column>
+      <column name="strDesc">You enter the building, which is crowded with DMC personnel. 
+
+Eventually, you reach the center, where the Bounty administrator greets you.
+
+"Hey, you're back. I thought you got scared, hahaha."</column>
+
+      <column name="strImg">TempatBerburu.png</column> 
+      <column name="nTreasureID">0:3</column>
+      <column name="nRemoveTreasureID">0:3</column>
+      <column name="aConditions">0:1</column>
+      <column name="aPreConditions">-3,4</column>
+      <column name="fPrice">0</column>
+      <column name="aResponses">=NSB:4x1x0x0x0</column>
+      <column name="aMinimapHexes"></column>
+      <column name="bRemoveCreatures">0</column>
+      <column name="bRemoveUsed">0</column>
+      <column name="nItemsID">NSB:1</column>
+      <column name="nCreatureID">0</column>
+      <column name="ptCreatureHex">0,0</column>
+      <column name="ptTeleport">0,0</column>
+      <column name="ptEditor">0,0</column>
+      <column name="nType">0</column>
+      <column name="fLootChance">0</column>
+      <column name="fAccidentChance">0</column>
+      <column name="fCreatureChance">0</column>
+      <column name="vAccidents">0</column>
+      <column name="vLoot">0</column>
+    </table>
+
+    <table name="encounters">
+      <column name="id">16</column>
+      <column name="strName">Enter the Gun Store</column>
+      <column name="strDesc">Inside the gun store, weapons of all kinds are displayed, ranging from ancient arms to modern firearms.
+
+You wonder if you'll be able to afford everything they have in stock.
+
+Who knows? Maybe you'll find something worth spending your hard-earned money on.
+
+Trading here requires a valid badge. Without one, you won't be able to make any purchases.</column>
+      <column name="strImg">TempatBerburu.png</column>
+      <column name="nTreasureID">0:3</column>
+      <column name="nRemoveTreasureID">0:3</column>
+      <column name="aConditions">0:479</column>
+      <column name="aPreConditions"></column>
+      <column name="fPrice">0</column>
+      <column name="aResponses">0:90.10x1=NSB:4x1x0x0x0,30.1x1=NSB:17x1x0x0x0</column>
+      <column name="aMinimapHexes"></column>
+      <column name="bRemoveCreatures">0</column>
+      <column name="bRemoveUsed">0</column>
+      <column name="nItemsID">NSB:1</column>
+      <column name="nCreatureID">0</column>
+      <column name="ptCreatureHex">0,0</column>
+      <column name="ptTeleport">58,192</column>
+      <column name="ptEditor"></column>
+      <column name="nType">0</column>
+      <column name="fLootChance">0</column>
+      <column name="fAccidentChance">0</column>
+      <column name="fCreatureChance">0</column>
+      <column name="vAccidents"></column>
+      <column name="vLoot">0</column>
+    </table>
+
+    <table name="encounters">
+      <column name="id">17</column>
+      <column name="strName">Start buying.</column>
+      <column name="strDesc">Pick up items to purchase them.
+
+You cannot sell items here, however.</column>
+      <column name="strImg">TempatBerburu.png</column>
+      <column name="nTreasureID">11</column>
+      <column name="nRemoveTreasureID">0:3</column>
+      <column name="aConditions">0:1</column>
+      <column name="aPreConditions"></column>
+      <column name="fPrice">0</column>
+      <column name="aResponses">=NSB:16x1x0x0x0</column>
+      <column name="aMinimapHexes"></column>
+      <column name="bRemoveCreatures">0</column>
+      <column name="bRemoveUsed">0</column>
+      <column name="nItemsID">0:3</column>
+      <column name="nCreatureID">0</column>
+      <column name="ptCreatureHex">0,0</column>
+      <column name="ptTeleport">0,0</column>
+      <column name="ptEditor"></column>
+      <column name="nType">0</column>
+      <column name="fLootChance">0</column>
+      <column name="fAccidentChance">0</column>
+      <column name="fCreatureChance">0</column>
+      <column name="vAccidents"></column>
+      <column name="vLoot">0</column>
+    </table>
+
+
+    
     <!-- !@encounters -->
 
   </database>
